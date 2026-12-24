@@ -40,12 +40,18 @@
         right: clamp(12px, 2.4%, 28px);
         display: flex;
         justify-content: space-between;
+        align-items: flex-start;
         gap: 12px;
         pointer-events: none;
         font-weight: 700;
         font-size: clamp(14px, 2.2vmin, 26px);
         letter-spacing: 0.03em;
         text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+      }
+      .scores {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
       }
       #overlay {
         position: absolute;
@@ -63,34 +69,42 @@
         touch-action: manipulation;
       }
       #overlay.show { display: flex; }
+      #overlay .best {
+        font-size: clamp(16px, 2.6vmin, 28px);
+        color: #fde047;
+      }
       #overlay .sub {
         font-size: clamp(14px, 2.2vmin, 24px);
         font-weight: 400;
       }
     </style>
-  <link rel="modulepreload" href="/Pinball/pinball-6ebb6f987ca028df.js" crossorigin="anonymous" integrity="sha384-4owivQWyeI9XBKMAtfQpAxnZXnUZxYdoKiFNUeAybbi4HgHrhKsTAJtpwhQN2ZoB"><link rel="preload" href="/Pinball/pinball-b4b89b45f80a57ff_bg.wasm" crossorigin="anonymous" integrity="sha384-9HQ4MLYsJP7vYk5imm3JZ9s2EsYw4hWMF8sYhVlwkoksrxQTMT3cAlAlugXnK7zk" as="fetch" type="application/wasm"></head>
+  <link rel="modulepreload" href="/Pinball/pinball-78ed46683fca9636.js" crossorigin="anonymous" integrity="sha384-4wqf07ItUI08v9JZBC7oUMaWDJwvFLUqxIJ8sviVvRXa1NLrNh2ueixKd+SSHcIN"><link rel="preload" href="/Pinball/pinball-13d2479b504e59d1_bg.wasm" crossorigin="anonymous" integrity="sha384-1bWX7O7cTI/FblZPR374lM9st0vJg0x4VC7gHIf5AHTzoUvBWiMvQ5fPpTXi4hob" as="fetch" type="application/wasm"></head>
   <body>
     <div class="stage">
       <canvas id="game" width="1080" height="1920"></canvas>
       <div id="hud">
-        <span id="score">SCORE 0</span>
+        <div class="scores">
+          <span id="score">SCORE 0</span>
+          <span id="high-score">HI 0</span>
+        </div>
         <span id="hint">Space: Launch / A,D or ←,→: Flippers</span>
       </div>
       <div id="overlay">
         <div>GAME OVER</div>
+        <div class="best" id="overlay-high-score">HI 0</div>
         <div class="sub">Click or Press R to Retry</div>
       </div>
     </div>
     
 <script type="module">
-import init, * as bindings from '/Pinball/pinball-6ebb6f987ca028df.js';
+import init, * as bindings from '/Pinball/pinball-78ed46683fca9636.js';
 
 window.wasmBindings = bindings;
 
 let wasm;
 try {
 
-    wasm = await init({ module_or_path: '/Pinball/pinball-b4b89b45f80a57ff_bg.wasm' });
+    wasm = await init({ module_or_path: '/Pinball/pinball-13d2479b504e59d1_bg.wasm' });
 } catch (error) {
     dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
     throw error;
